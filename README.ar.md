@@ -41,7 +41,7 @@
 
 ## 🚀 المعاينة المباشرة
 
-🔗 **[شاهد المعاينة](https://your-demo-link.com)**
+🔗 **[شاهد المعاينة](https://amr822016-png.github.io/cosmos-portfolio)**
 
 ---
 

@@ -45,7 +45,7 @@
 
 ### 🚀 Live Demo
 
-🔗 **[View Live Demo](https://your-demo-link.com)**
+🔗 **[View Live Demo](https://amr822016-png.github.io/cosmos-portfolio)**
 
 ---
 
