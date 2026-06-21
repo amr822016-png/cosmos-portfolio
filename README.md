@@ -213,3 +213,23 @@ cosmos-portfolio/
 ⭐ **Star this repo if you find it useful!** ⭐
 
 </div>
+---
+
+## 🛒 Purchase
+
+Get **Cosmos Portfolio** now on Gumroad:
+
+👉 **[Buy Now - $19](https://amrverse87.gumroad.com/l/ygoqld)**
+
+### What you'll get:
+- ✅ Complete source code (HTML/CSS/JS)
+- ✅ Arabic & English versions
+- ✅ Professional documentation
+- ✅ Lifetime updates
+- ✅ Quick start guide
+
+---
+
+**Live Demo:** https://amr822016-png.github.io/cosmos-portfolio
+
+**Made with ❤️ by Amr Mahmoud**
