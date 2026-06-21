@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="Cosmos Portfolio - قالب بورتفوليو إبداعي تفاعلي بتصميم المجموعة الشمسية">
+    <meta name="keywords" content="portfolio, template, creative, solar system, interactive, space">
+    <meta name="author" content="Cosmos Team">
+    <meta name="robots" content="index, follow">
+
+    <!-- Compatibility -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="format-detection" content="telephone=no">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Cosmos Portfolio - قالب إبداعي تفاعلي">
+    <meta property="og:description" content="استكشف المجموعة الشمسية بطريقة تفاعلية مع قالب بورتفوليو فريد">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta name="theme-color" content="#00eaff">
+
+    <title>Cosmos Portfolio 🌌 | قالب إبداعي تفاعلي</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" as="style">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Alternate Languages -->
+    <link rel="alternate" hreflang="ar" href="index.html">
+    <link rel="alternate" hreflang="en" href="index-en.html">
+    <link rel="alternate" hreflang="x-default" href="index-en.html">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <noscript>
+        <style>
+            #loadingScreen, .back-to-top { display: none !important; }
+        </style>
+    </noscript>
+</head>
+
+<body>
+    <!-- ===== طبقات النجوم ===== -->
+    <div class="stars-layer stars-layer-1" aria-hidden="true"></div>
+    <div class="stars-layer stars-layer-2" aria-hidden="true"></div>
+    <div class="stars-layer stars-layer-3" aria-hidden="true"></div>
+
+    <!-- ===== شريط التنقل ===== -->
+    <nav class="navbar" role="navigation" aria-label="القائمة الرئيسية">
+        <div class="nav-container">
+            <a href="#home" class="logo" aria-label="الرئيسية">
+                <span class="logo-icon" aria-hidden="true">🌌</span>
+                <span class="logo-text">Cosmos</span>
+            </a>
+
+            <ul class="nav-menu" id="navMenu" role="menubar">
+                <li role="none"><a href="#home" class="nav-link active" role="menuitem">الرئيسية</a></li>
+                <li role="none"><a href="#solar" class="nav-link" role="menuitem">المجموعة الشمسية</a></li>
+                <li role="none"><a href="#about" class="nav-link" role="menuitem">من أنا</a></li>
+                <li role="none"><a href="#skills" class="nav-link" role="menuitem">المهارات</a></li>
+                <li role="none"><a href="#contact" class="nav-link" role="menuitem">تواصل</a></li>
+                <li role="none" class="lang-switcher">
+                    <a href="index-en.html" class="nav-link lang-link" aria-label="Switch to English" lang="en" dir="ltr">
+                        🌐 EN
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع بين المظلم والفاتح">
+                    <span class="theme-icon" aria-hidden="true">🌙</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" aria-label="فتح أو إغلاق القائمة" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== قسم Hero ===== -->
+    <section class="hero" id="home" aria-label="القسم الرئيسي">
+        <div class="hero-content">
+            <span class="hero-badge" aria-hidden="true">✨ مرحباً بك في الكون</span>
+            <h1 class="hero-title">
+                استكشف <span class="gradient-text">المجموعة الشمسية</span>
+                <br>بطريقة تفاعلية
+            </h1>
+            <p class="hero-description">
+                قالب بورتفوليو إبداعي يجمع بين الجمال البصري والتفاعل الممتع. صُمم للمبدعين والمعلمين الذين يريدون تقديم محتوى فريد.
+            </p>
+            <div class="hero-buttons">
+                <a href="#solar" class="btn btn-primary">
+                    ابدأ الاستكشاف <span aria-hidden="true">🚀</span>
+                </a>
+                <a href="#about" class="btn btn-secondary">اعرف المزيد</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">9</span>
+                    <span class="stat-label">كواكب تفاعلية</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">متجاوب</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">وضع عرض</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم المجموعة الشمسية ===== -->
+    <section class="solar-section" id="solar" aria-label="المجموعة الشمسية التفاعلية">
+        <div class="section-header">
+            <span class="section-badge" aria-hidden="true">🪐 استكشف الكواكب</span>
+            <h2 class="section-title">المجموعة الشمسية التفاعلية</h2>
+            <p class="section-description">انقر على أي كوكب لاكتشاف أسراره</p>
+        </div>
+
+        <div class="solar-container">
+            <ul class="planet-menu" role="tablist" aria-label="قائمة الكواكب">
+                <li role="none">
+                    <button type="button" role="tab" aria-selected="false" data-target="sun-info" class="planet-tab">
+                        <span aria-hidden="true">☀️</span> الشمس
+                    </button>
+                </li>
+                <li role="none">
+                    <button type="button" role="tab" aria-selected="false" data-target="mercury-info" class="planet-tab">عطارد</button>
+                </li>
+                <li role="none">
+                    <button type="button" role="tab" aria-selected="false" data-target="venus-info" class="planet-tab">الزهرة</button>
+                </li>
+                <li role="none">
+                    <button type="button" role="tab" aria-selected="true" data-target="earth-info" class="planet-tab active">الأرض</button>
+                </li>
+                <li role="none">
+                    <button type="button" role="tab" aria-selected="false" data-target="mars-info" class="planet-tab">المريخ</button>
+                </li>
+                <li role="none">
+                    <button type="button" role="tab" aria-selected="false" data-target="jupiter-info" class="planet-tab">المشتري</button>
+                </li>
+                <li role="none">
+                    <button type="button" role="tab" aria-selected="false" data-target="saturn-info" class="planet-tab">زحل</button>
+                </li>
+                <li role="none">
+                    <button type="button" role="tab" aria-selected="false" data-target="uranus-info" class="planet-tab">أورانوس</button>
+                </li>
+                <li role="none">
+                    <button type="button" role="tab" aria-selected="false" data-target="neptune-info" class="planet-tab">نبتون</button>
+                </li>
+            </ul>
+
+            <div class="planet-display">
+                <div class="planet-info active" id="sun-info" role="tabpanel" tabindex="0">
+                    <div class="planet"></div>
+                    <div class="planet-name">☀️ الشمس</div>
+                    <div class="planet-data"><span class="data-label">النوع:</span><span class="data-value">نجم</span></div>
+                    <div class="planet-data"><span class="data-label">القطر:</span><span class="data-value">1,391,000 كم</span></div>
+                    <div class="planet-data"><span class="data-label">درجة الحرارة:</span><span class="data-value">~5,500°م</span></div>
+                </div>
+
+                <div class="planet-info" id="mercury-info" role="tabpanel" tabindex="0">
+                    <div class="planet"></div>
+                    <div class="planet-name">🪐 عطارد</div>
+                    <div class="planet-data"><span class="data-label">النوع:</span><span class="data-value">كوكب صخري</span></div>
+                    <div class="planet-data"><span class="data-label">القطر:</span><span class="data-value">4,879 كم</span></div>
+                    <div class="planet-data"><span class="data-label">المسافة من الشمس:</span><span class="data-value">57.9 مليون كم</span></div>
+                </div>
+
+                <div class="planet-info" id="venus-info" role="tabpanel" tabindex="0">
+                    <div class="planet"></div>
+                    <div class="planet-name">🌕 الزهرة</div>
+                    <div class="planet-data"><span class="data-label">النوع:</span><span class="data-value">كوكب صخري</span></div>
+                    <div class="planet-data"><span class="data-label">القطر:</span><span class="data-value">12,104 كم</span></div>
+                    <div class="planet-data"><span class="data-label">المسافة من الشمس:</span><span class="data-value">108.2 مليون كم</span></div>
+                </div>
+
+                <div class="planet-info" id="earth-info" role="tabpanel" tabindex="0">
+                    <div class="planet"></div>
+                    <div class="planet-name">🌍 الأرض</div>
+                    <div class="planet-data"><span class="data-label">النوع:</span><span class="data-value">كوكب صخري</span></div>
+                    <div class="planet-data"><span class="data-label">القطر:</span><span class="data-value">12,742 كم</span></div>
+                    <div class="planet-data"><span class="data-label">المسافة من الشمس:</span><span class="data-value">149.6 مليون كم</span></div>
+                </div>
+
+                <div class="planet-info" id="mars-info" role="tabpanel" tabindex="0">
+                    <div class="planet"></div>
+                    <div class="planet-name">🔴 المريخ</div>
+                    <div class="planet-data"><span class="data-label">النوع:</span><span class="data-value">كوكب صخري</span></div>
+                    <div class="planet-data"><span class="data-label">القطر:</span><span class="data-value">6,779 كم</span></div>
+                    <div class="planet-data"><span class="data-label">المسافة من الشمس:</span><span class="data-value">227.9 مليون كم</span></div>
+                </div>
+
+                <div class="planet-info" id="jupiter-info" role="tabpanel" tabindex="0">
+                    <div class="planet"></div>
+                    <div class="planet-name">🟠 المشتري</div>
+                    <div class="planet-data"><span class="data-label">النوع:</span><span class="data-value">عملاق غازي</span></div>
+                    <div class="planet-data"><span class="data-label">القطر:</span><span class="data-value">139,820 كم</span></div>
+                    <div class="planet-data"><span class="data-label">عدد الأقمار:</span><span class="data-value">95 قمراً</span></div>
+                </div>
+
+                <div class="planet-info" id="saturn-info" role="tabpanel" tabindex="0">
+                    <div class="planet"></div>
+                    <div class="planet-name">🪐 زحل</div>
+                    <div class="planet-data"><span class="data-label">النوع:</span><span class="data-value">عملاق غازي</span></div>
+                    <div class="planet-data"><span class="data-label">القطر:</span><span class="data-value">116,460 كم</span></div>
+                    <div class="planet-data"><span class="data-label">عدد الأقمار:</span><span class="data-value">146 قمراً</span></div>
+                </div>
+
+                <div class="planet-info" id="uranus-info" role="tabpanel" tabindex="0">
+                    <div class="planet"></div>
+                    <div class="planet-name">🔵 أورانوس</div>
+                    <div class="planet-data"><span class="data-label">النوع:</span><span class="data-value">عملاق جليدي</span></div>
+                    <div class="planet-data"><span class="data-label">القطر:</span><span class="data-value">50,724 كم</span></div>
+                    <div class="planet-data"><span class="data-label">المسافة من الشمس:</span><span class="data-value">2.87 مليار كم</span></div>
+                </div>
+
+                <div class="planet-info" id="neptune-info" role="tabpanel" tabindex="0">
+                    <div class="planet"></div>
+                    <div class="planet-name">🔷 نبتون</div>
+                    <div class="planet-data"><span class="data-label">النوع:</span><span class="data-value">عملاق جليدي</span></div>
+                    <div class="planet-data"><span class="data-label">القطر:</span><span class="data-value">49,244 كم</span></div>
+                    <div class="planet-data"><span class="data-label">المسافة من الشمس:</span><span class="data-value">4.5 مليار كم</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم من أنا ===== -->
+    <section class="about-section" id="about" aria-label="معلومات عني">
+        <div class="section-header">
+            <span class="section-badge" aria-hidden="true">👨‍🚀 تعرّف عليّ</span>
+            <h2 class="section-title">من أنا</h2>
+        </div>
+        <div class="about-container">
+            <div class="about-image">
+                <div class="astronaut" aria-hidden="true">👨‍🚀</div>
+            </div>
+            <div class="about-content">
+                <h3>مبدع رقمي شغوف بالاستكشاف</h3>
+                <p>مرحباً! أنا مصمم ومطور شغوف بإنشاء تجارب رقمية فريدة. أؤمن بأن التصميم الجيد يجب أن يكون جميلاً وعملياً في نفس الوقت.</p>
+                <p>هذا القالب هو مثال على كيف يمكن دمج الإبداع مع التقنية لتقديم محتوى تعليمي وتفاعلي يأسر الانتباه.</p>
+                <div class="about-features">
+                    <div class="feature">
+                        <span class="feature-icon" aria-hidden="true">🎨</span>
+                        <div>
+                            <h4>تصميم إبداعي</h4>
+                            <p>واجهات فريدة وجذابة</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon" aria-hidden="true">⚡</span>
+                        <div>
+                            <h4>أداء عالي</h4>
+                            <p>كود محسّن وسريع</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon" aria-hidden="true">📱</span>
+                        <div>
+                            <h4>متجاوب بالكامل</h4>
+                            <p>يعمل على جميع الأجهزة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم المهارات ===== -->
+    <section class="skills-section" id="skills" aria-label="المهارات والتقنيات">
+        <div class="section-header">
+            <span class="section-badge" aria-hidden="true">🚀 القدرات</span>
+            <h2 class="section-title">المهارات والتقنيات</h2>
+            <p class="section-description">أدوات وتقنيات أستخدمها في عملي</p>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card" data-delay="0">
+                <div class="skill-icon" aria-hidden="true">🎨</div>
+                <h3>HTML5 &amp; CSS3</h3>
+                <p>بناء هياكل دلالية وتصاميم متقدمة</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 0%" data-width="95%">95%</div>
+                </div>
+            </div>
+            <div class="skill-card" data-delay="100">
+                <div class="skill-icon" aria-hidden="true">⚙️</div>
+                <h3>JavaScript</h3>
+                <p>تفاعلات ديناميكية وتجارب مستخدم</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 0%" data-width="90%">90%</div>
+                </div>
+            </div>
+            <div class="skill-card" data-delay="200">
+                <div class="skill-icon" aria-hidden="true">📱</div>
+                <h3>Responsive Design</h3>
+                <p>تصاميم متجاوبة لجميع الشاشات</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 0%" data-width="92%">92%</div>
+                </div>
+            </div>
+            <div class="skill-card" data-delay="300">
+                <div class="skill-icon" aria-hidden="true">✨</div>
+                <h3>Animations</h3>
+                <p>حركات سلسة وتجربة بصرية</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 0%" data-width="88%">88%</div>
+                </div>
+            </div>
+            <div class="skill-card" data-delay="400">
+                <div class="skill-icon" aria-hidden="true">🎯</div>
+                <h3>UI/UX Design</h3>
+                <p>واجهات مستخدم جذابة وعملية</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 0%" data-width="85%">85%</div>
+                </div>
+            </div>
+            <div class="skill-card" data-delay="500">
+                <div class="skill-icon" aria-hidden="true">🚀</div>
+                <h3>Performance</h3>
+                <p>تحسين السرعة والأداء</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 0%" data-width="87%">87%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم التواصل ===== -->
+    <section class="contact-section" id="contact" aria-label="نموذج التواصل">
+        <div class="section-header">
+            <span class="section-badge" aria-hidden="true">📬 تواصل معي</span>
+            <h2 class="section-title">لنعمل معاً</h2>
+            <p class="section-description">هل لديك مشروع في ذهنك؟ أرسل لي رسالة!</p>
+        </div>
+        <div class="contact-container">
+            <form class="contact-form" id="contactForm" novalidate>
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" name="name" required placeholder="أدخل اسمك" autocomplete="name">
+                    <span class="form-error" id="nameError" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label for="email">البريد الإلكتروني</label>
+                    <input type="email" id="email" name="email" required placeholder="example@email.com" autocomplete="email">
+                    <span class="form-error" id="emailError" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label for="subject">الموضوع</label>
+                    <input type="text" id="subject" name="subject" required placeholder="موضوع الرسالة">
+                    <span class="form-error" id="subjectError" role="alert"></span>
+                </div>
+                <div class="form-group">
+                    <label for="message">الرسالة</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="اكتب رسالتك هنا..." minlength="10"></textarea>
+                    <span class="form-error" id="messageError" role="alert"></span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                    إرسال الرسالة <span aria-hidden="true">🚀</span>
+                </button>
+                <div id="formStatus" role="status" aria-live="polite"></div>
+            </form>
+
+            <div class="contact-info">
+                <div class="info-card">
+                    <span class="info-icon" aria-hidden="true">📧</span>
+                    <h4>البريد الإلكتروني</h4>
+                    <p><a href="mailto:hello@cosmos.com">hello@cosmos.com</a></p>
+                </div>
+                <div class="info-card">
+                    <span class="info-icon" aria-hidden="true">📱</span>
+                    <h4>الهاتف</h4>
+                    <p><a href="tel:+966500000000">+966 50 000 0000</a></p>
+                </div>
+                <div class="info-card">
+                    <span class="info-icon" aria-hidden="true">📍</span>
+                    <h4>الموقع</h4>
+                    <p>الفضاء الخارجي 🌌</p>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">𝕏</a>
+                    <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">📷</a>
+                    <a href="#" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">in</a>
+                    <a href="#" class="social-link" aria-label="GitHub" target="_blank" rel="noopener noreferrer">⌨️</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🌌 Cosmos Portfolio</h4>
+                <p>قالب بورتفوليو إبداعي بتصميم المجموعة الشمسية</p>
+            </div>
+            <div class="footer-section">
+                <h4>روابط سريعة</h4>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#solar">المجموعة الشمسية</a></li>
+                    <li><a href="#about">من أنا</a></li>
+                    <li><a href="#contact">تواصل</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>الدعم</h4>
+                <ul>
+                    <li><a href="#">التوثيق</a></li>
+                    <li><a href="#">الأسئلة الشائعة</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">الشروط والأحكام</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="currentYear">2026</span> Cosmos Portfolio. جميع الحقوق محفوظة.</p>
+            <p>صُنع بـ <span aria-hidden="true">❤️</span> للمبدعين</p>
+        </div>
+    </footer>
+
+    <!-- ===== زر العودة للأعلى ===== -->
+    <button class="back-to-top" id="backToTop" aria-label="العودة لأعلى الصفحة">
+        <span aria-hidden="true">↑</span>
+    </button>
+
+    <!-- ===== شاشة التحميل ===== -->
+    <div id="loadingScreen" role="status" aria-label="جاري التحميل" aria-live="polite">
+        <div class="loader"></div>
+        <p>جاري تحميل الكون...</p>
+        <small style="color: var(--text-muted, #888); margin-top: 10px;">يرجى الانتظار لحظة</small>
+    </div>
+
+    <noscript>
+        <div style="padding: 20px; text-align: center; background: #f0f0f0; color: #333;">
+            <h2>⚠️ تنبيه</h2>
+            <p>هذا الموقع يتطلب تفعيل JavaScript للعمل بشكل صحيح.</p>
+        </div>
+    </noscript>
+
+    <!-- ===== JavaScript ===== -->
+    <script src="script.js" defer></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var yearElement = document.getElementById('currentYear');
+            if (yearElement) {
+                yearElement.textContent = new Date().getFullYear();
+            }
+
+            window.addEventListener('load', function() {
+                var loadingScreen = document.getElementById('loadingScreen');
+                if (loadingScreen) {
+                    setTimeout(function() {
+                        loadingScreen.classList.add('hidden');
+                        setTimeout(function() {
+                            loadingScreen.style.display = 'none';
+                            loadingScreen.setAttribute('aria-hidden', 'true');
+                        }, 800);
+                    }, 500);
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

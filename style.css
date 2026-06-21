@@ -1,0 +1,1421 @@
+/**
+ * ============================================================
+ * Cosmos Portfolio - Complete Stylesheet
+ * Version: 1.0.0
+ * Author: Cosmos Team
+ * ============================================================
+ */
+
+
+/* ===== المتغيرات الأساسية ===== */
+
+:root {
+    --primary: #00eaff;
+    --primary-dark: #00b8cc;
+    --secondary: #ff6b9d;
+    --bg-dark: #000000;
+    --bg-dark-2: #0a0a15;
+    --bg-light: #f5f7fa;
+    --text-dark: #ffffff;
+    --text-light: #1a1a2e;
+    --text-muted-dark: #a0a0b0;
+    --text-muted-light: #666680;
+    --card-dark: rgba(255, 255, 255, 0.05);
+    --card-light: rgba(255, 255, 255, 0.9);
+    --border-dark: rgba(255, 255, 255, 0.1);
+    --border-light: rgba(0, 0, 0, 0.1);
+    --shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ===== الثيمات ===== */
+
+[data-theme="dark"] {
+    --bg: var(--bg-dark);
+    --bg-2: var(--bg-dark-2);
+    --text: var(--text-dark);
+    --text-muted: var(--text-muted-dark);
+    --card: var(--card-dark);
+    --border: var(--border-dark);
+}
+
+[data-theme="light"] {
+    --bg: var(--bg-light);
+    --bg-2: #ffffff;
+    --text: var(--text-light);
+    --text-muted: var(--text-muted-light);
+    --card: var(--card-light);
+    --border: var(--border-light);
+}
+
+
+/* ===== Reset ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cairo', 'Inter', sans-serif;
+    overflow-x: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+    line-height: 1.6;
+}
+
+
+/* دعم LTR للإنجليزية */
+
+[dir="ltr"] body {
+    font-family: 'Inter', 'Cairo', sans-serif;
+}
+
+
+/* ============================================================
+   طبقات النجوم
+   ============================================================ */
+
+.stars-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    perspective: 600px;
+}
+
+[data-theme="light"] .stars-layer {
+    opacity: 0.15;
+}
+
+.stars-layer-1 {
+    background-image: radial-gradient(white 1px, transparent 1px), radial-gradient(white 1px, transparent 1px);
+    background-position: 0 0, 50px 50px;
+    background-size: 100px 100px;
+    opacity: 0.5;
+    animation: starsForward1 30s linear infinite;
+}
+
+.stars-layer-2 {
+    background-image: radial-gradient(white 1.5px, transparent 1.5px), radial-gradient(white 1px, transparent 1px);
+    background-position: 30px 30px, 80px 80px;
+    background-size: 150px 150px;
+    opacity: 0.7;
+    animation: starsForward2 20s linear infinite, twinkle 4s ease-in-out infinite;
+}
+
+.stars-layer-3 {
+    background-image: radial-gradient(white 2px, transparent 2px);
+    background-size: 200px 200px;
+    opacity: 0.4;
+    animation: starsForward3 15s linear infinite;
+}
+
+
+/* ===== حركات النجوم ===== */
+
+@keyframes starsForward1 {
+    0% {
+        transform: translateZ(-300px) scale(0.5);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.5;
+    }
+    80% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateZ(200px) scale(1.8);
+        opacity: 0;
+    }
+}
+
+@keyframes starsForward2 {
+    0% {
+        transform: translateZ(-200px) scale(0.6);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.7;
+    }
+    85% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateZ(300px) scale(2);
+        opacity: 0;
+    }
+}
+
+@keyframes starsForward3 {
+    0% {
+        transform: translateZ(-100px) scale(0.7);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.4;
+    }
+    90% {
+        opacity: 0.4;
+    }
+    100% {
+        transform: translateZ(400px) scale(2.5);
+        opacity: 0;
+    }
+}
+
+@keyframes twinkle {
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+
+/* ============================================================
+   شريط التنقل
+   ============================================================ */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+[data-theme="light"] .navbar {
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.nav-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    font-size: 28px;
+}
+
+.nav-menu {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+}
+
+.nav-link {
+    display: block;
+    padding: 10px 18px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary);
+    background: rgba(0, 234, 255, 0.1);
+}
+
+.nav-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.theme-toggle,
+.menu-toggle {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    background: var(--primary);
+    color: #000;
+    transform: rotate(180deg);
+}
+
+.menu-toggle {
+    display: none;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text);
+    margin: 3px 0;
+    transition: var(--transition);
+}
+
+
+/* ===== Language Switcher ===== */
+
+.lang-switcher {
+    position: relative;
+}
+
+.lang-link {
+    display: flex !important;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 14px !important;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #000 !important;
+    font-weight: 700 !important;
+    border-radius: 10px;
+    transition: var(--transition);
+    font-size: 14px !important;
+}
+
+.lang-link:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 234, 255, 0.4);
+}
+
+
+/* ============================================================
+   قسم Hero
+   ============================================================ */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 30px 60px;
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 900px;
+    position: relative;
+    z-index: 60;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 14px;
+    color: var(--primary);
+    margin-bottom: 25px;
+    animation: fadeInUp 0.8s ease;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-title {
+    font-size: clamp(32px, 6vw, 64px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    animation: fadeInUp 0.8s ease 0.2s backwards;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.hero-description {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    animation: fadeInUp 0.8s ease 0.4s backwards;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+    animation: fadeInUp 0.8s ease 0.6s backwards;
+}
+
+.btn {
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    display: inline-block;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #000;
+    box-shadow: 0 10px 30px rgba(0, 234, 255, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(0, 234, 255, 0.5);
+}
+
+.btn-secondary {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+    background: var(--primary);
+    color: #000;
+    transform: translateY(-3px);
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.8s backwards;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--primary);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================================================
+   الأقسام العامة
+   ============================================================ */
+
+section {
+    padding: 100px 30px;
+    position: relative;
+    z-index: auto;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+    z-index: 60;
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 6px 18px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    font-size: 14px;
+    color: var(--primary);
+    margin-bottom: 15px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.section-title {
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+
+/* ============================================================
+   قسم المجموعة الشمسية
+   ============================================================ */
+
+.solar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    background: transparent !important;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 40px;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    position: relative;
+    z-index: 60;
+}
+
+.planet-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+}
+
+.planet-tab {
+    display: block;
+    padding: 12px 22px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 10px;
+    border-right: 3px solid transparent;
+    transition: var(--transition);
+    cursor: pointer;
+    background: transparent;
+    width: 100%;
+    text-align: right;
+    font-family: inherit;
+    border: none;
+}
+
+[dir="ltr"] .planet-tab {
+    text-align: left;
+    border-right: none;
+    border-left: 3px solid transparent;
+}
+
+.planet-tab:hover,
+.planet-tab.active {
+    color: var(--primary);
+    background: rgba(0, 234, 255, 0.1);
+    border-right-color: var(--primary);
+    transform: translateX(-8px);
+}
+
+[dir="ltr"] .planet-tab:hover,
+[dir="ltr"] .planet-tab.active {
+    border-left-color: var(--primary);
+    transform: translateX(8px);
+}
+
+.planet-display {
+    width: 100%;
+    max-width: 480px;
+    height: 480px;
+    position: relative;
+    margin: 0 auto;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+
+/* ===== معلومات الكواكب ===== */
+
+.planet-info {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.75);
+    transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.planet-info.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+
+/* ===== الكوكب ===== */
+
+.planet {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    margin-bottom: 30px;
+    box-shadow: 0 0 70px currentColor, inset 0 30px 40px rgba(0, 0, 0, 0.4);
+    animation: rotate 25s linear infinite;
+    position: relative;
+}
+
+#saturn-info .planet::after {
+    content: '';
+    position: absolute;
+    width: 320px;
+    height: 40px;
+    border: 10px solid rgba(247, 217, 164, 0.45);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotateX(78deg);
+    box-shadow: 0 0 30px rgba(247, 217, 164, 0.4);
+}
+
+@keyframes rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ===== ألوان الكواكب ===== */
+
+#sun-info .planet {
+    background: radial-gradient(circle at 35% 35%, #fff7, #ffeb3b, #f57c00);
+}
+
+#mercury-info .planet {
+    background: linear-gradient(135deg, #a8a8a8, #e0e0e0, #6b6b6b);
+}
+
+#venus-info .planet {
+    background: linear-gradient(135deg, #e6c9a0, #d4a76a, #b38b5e);
+}
+
+#earth-info .planet {
+    background: linear-gradient(135deg, #4a9c6d, #1e90ff, #0a6ab0);
+}
+
+#mars-info .planet {
+    background: linear-gradient(135deg, #e36b3d, #c1440e, #9b2e0e);
+}
+
+#jupiter-info .planet {
+    background: repeating-linear-gradient(45deg, #d8ca9d, #d8ca9d 20px, #c99039 20px, #c99039 40px);
+}
+
+#saturn-info .planet {
+    background: linear-gradient(135deg, #f7e0b8, #e4c38a, #d4a76a);
+}
+
+#uranus-info .planet {
+    background: linear-gradient(135deg, #7ed6e8, #4fd0e7, #2a9aa9);
+}
+
+#neptune-info .planet {
+    background: linear-gradient(135deg, #4b70dd, #2a4ebd, #1e3a9c);
+}
+
+
+/* ===== بيانات الكوكب ===== */
+
+.planet-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 5px 15px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.planet-data {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin: 2px 0;
+    background: rgba(0, 0, 0, 0.25);
+    padding: 4px 12px;
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.data-label {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.data-value {
+    color: var(--primary);
+    font-weight: 400;
+}
+
+
+/* ============================================================
+   قسم من أنا
+   ============================================================ */
+
+.about-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 60;
+}
+
+.about-image {
+    flex-shrink: 0;
+}
+
+.astronaut {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 120px;
+    box-shadow: 0 20px 60px rgba(0, 234, 255, 0.3);
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.about-content {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+}
+
+.about-content h3 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.about-content p {
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.about-features {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.feature {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.feature-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.feature h4 {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.feature p {
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* ============================================================
+   قسم المهارات
+   ============================================================ */
+
+.skills-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    position: relative;
+    z-index: 60;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    transition: var(--transition);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary);
+    box-shadow: 0 20px 40px rgba(0, 234, 255, 0.2);
+}
+
+.skill-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.skill-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.skill-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    border-radius: 10px;
+    color: #000;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: width 1.5s ease;
+}
+
+
+/* ============================================================
+   قسم التواصل
+   ============================================================ */
+
+.contact-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    position: relative;
+    z-index: 60;
+}
+
+.contact-form {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 234, 255, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-error {
+    display: block;
+    color: #ff6b6b;
+    font-size: 13px;
+    margin-top: 5px;
+    min-height: 20px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: var(--transition);
+}
+
+.info-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+}
+
+.info-icon {
+    font-size: 36px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.info-card h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: var(--primary);
+}
+
+.info-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.info-card a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.info-card a:hover {
+    color: var(--primary);
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.social-link {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.social-link:hover {
+    background: var(--primary);
+    color: #000;
+    transform: translateY(-5px);
+}
+
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+.footer {
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+    padding: 60px 30px 20px;
+    position: relative;
+    z-index: 60;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h4 {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.footer-section p {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.footer-section ul a:hover {
+    color: var(--primary);
+}
+
+[dir="rtl"] .footer-section ul a:hover {
+    padding-right: 5px;
+}
+
+[dir="ltr"] .footer-section ul a:hover {
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   زر العودة للأعلى
+   ============================================================ */
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #000;
+    border: none;
+    font-size: 22px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: var(--transition);
+    z-index: 99;
+    box-shadow: 0 10px 30px rgba(0, 234, 255, 0.4);
+}
+
+[dir="ltr"] .back-to-top {
+    left: auto;
+    right: 30px;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-5px);
+}
+
+
+/* ============================================================
+   شاشة التحميل
+   ============================================================ */
+
+#loadingScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 0.8s ease;
+}
+
+#loadingScreen p {
+    color: var(--primary);
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+#loadingScreen small {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.loader {
+    width: 60px;
+    height: 60px;
+    border: 4px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+#loadingScreen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ============================================================
+   Language Notification
+   ============================================================ */
+
+.lang-notification {
+    position: fixed;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    opacity: 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    max-width: 90%;
+    width: 400px;
+}
+
+.lang-notification.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.lang-notification-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+    text-align: center;
+}
+
+.lang-notification-icon {
+    font-size: 40px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.lang-notification p {
+    color: var(--text);
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.lang-notification-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-sm {
+    padding: 8px 18px !important;
+    font-size: 14px !important;
+}
+
+
+/* ============================================================
+   التجاوب (Responsive)
+   ============================================================ */
+
+@media (max-width: 900px) {
+    .menu-toggle {
+        display: block;
+    }
+    .nav-menu {
+        position: fixed;
+        top: 72px;
+        right: -100%;
+        width: 80%;
+        max-width: 320px;
+        height: calc(100vh - 72px);
+        background: var(--bg-2);
+        flex-direction: column;
+        padding: 30px;
+        transition: right 0.4s ease;
+        border-left: 1px solid var(--border);
+        z-index: 99;
+    }
+    [dir="ltr"] .nav-menu {
+        right: auto;
+        left: -100%;
+        border-left: none;
+        border-right: 1px solid var(--border);
+    }
+    .nav-menu.active {
+        right: 0;
+    }
+    [dir="ltr"] .nav-menu.active {
+        left: 0;
+    }
+    .lang-switcher {
+        margin-top: 15px;
+        padding-top: 15px;
+        border-top: 1px solid var(--border);
+    }
+    .lang-link {
+        justify-content: center;
+        width: 100%;
+    }
+    .solar-container {
+        flex-direction: column;
+        padding: 25px;
+    }
+    .planet-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .planet-tab {
+        padding: 8px 14px;
+        font-size: 14px;
+    }
+    .planet-tab:hover {
+        transform: none;
+    }
+    .planet-display {
+        height: 400px;
+    }
+    .planet {
+        width: 180px;
+        height: 180px;
+    }
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .astronaut {
+        width: 200px;
+        height: 200px;
+        font-size: 80px;
+    }
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+    section {
+        padding: 70px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-buttons {
+        flex-direction: column;
+    }
+    .btn {
+        width: 100%;
+    }
+    .hero-stats {
+        gap: 20px;
+    }
+    .stat-number {
+        font-size: 28px;
+    }
+    .contact-form {
+        padding: 25px;
+    }
+    .planet-name {
+        font-size: 22px;
+    }
+    .planet-data {
+        font-size: 14px;
+    }
+    .lang-notification {
+        bottom: 80px;
+        width: calc(100% - 40px);
+    }
+    .lang-notification-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+    .btn-sm {
+        width: 100%;
+    }
+}
+
+
+/* ============================================================
+   تقليل الحركة للمستخدمين الذين يفضلون ذلك
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .stars-layer {
+        animation: none !important;
+    }
+}
